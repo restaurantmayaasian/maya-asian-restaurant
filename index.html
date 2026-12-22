@@ -141,17 +141,10 @@
   .hero-bg{
     position:absolute;
     inset:0;
-    background:url('images/hero-spread.jpg') center/cover no-repeat;
-    animation:heroKenBurns 22s ease-in-out infinite alternate;
-    will-change:transform;
-  }
-  @keyframes heroKenBurns{
-    0%{transform:scale(1.04) translate(0,0)}
-    50%{transform:scale(1.12) translate(-1.5%,-1%)}
-    100%{transform:scale(1.18) translate(1%,1%)}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .hero-bg{animation:none}
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    background:#2a1610 url('images/hero-spread.jpg') center/cover no-repeat;
   }
   .hero::before{
     content:"";
@@ -581,7 +574,9 @@
 
 <main id="top">
   <section class="hero">
-    <div class="hero-bg"></div>
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="images/hero-spread.jpg">
+      <source src="videos/hero-food.mp4" type="video/mp4">
+    </video>
     <div class="wrap">
       <span class="pill-tag">Harrisburg, Pennsylvania</span>
       <h1>A taste of <span class="accent-text">Nepal &amp; India</span><br>on your table</h1>
@@ -1271,6 +1266,13 @@
     }
   }
   updateStatus();
+
+  // respect reduced-motion: keep the hero on its poster frame instead of autoplaying
+  var heroVideo = document.querySelector(".hero-bg");
+  if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+  }
 
   // full menu: hidden by default, shown on demand
   var menuFullBody = document.getElementById("menuFullBody");
