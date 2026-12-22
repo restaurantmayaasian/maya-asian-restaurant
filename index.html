@@ -135,16 +135,34 @@
     min-height:min(620px,92vh);
     display:flex;
     align-items:flex-end;
-    background:#2a1610 url('images/hero-spread.jpg') center/cover no-repeat;
+    background:#2a1610;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    background:url('images/hero-spread.jpg') center/cover no-repeat;
+    animation:heroKenBurns 22s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  @keyframes heroKenBurns{
+    0%{transform:scale(1.04) translate(0,0)}
+    50%{transform:scale(1.12) translate(-1.5%,-1%)}
+    100%{transform:scale(1.18) translate(1%,1%)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-bg{animation:none}
   }
   .hero::before{
     content:"";
     position:absolute;
     inset:0;
     background:linear-gradient(180deg, rgba(12,8,5,.45) 0%, rgba(12,8,5,.62) 45%, rgba(10,6,4,.94) 100%);
+    z-index:1;
   }
   .hero .wrap{
     position:relative;
+    z-index:2;
     padding-block:48px clamp(36px,8vw,68px);
     width:100%;
   }
@@ -562,6 +580,7 @@
 
 <main id="top">
   <section class="hero">
+    <div class="hero-bg"></div>
     <div class="wrap">
       <span class="pill-tag">Harrisburg, Pennsylvania</span>
       <h1>A taste of <span class="accent-text">Nepal &amp; India</span><br>on your table</h1>
