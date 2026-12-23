@@ -105,11 +105,14 @@
     .holiday-banner .deco{animation:none}
   }
 
-  /* header */
-  header{
+  /* top-stack: holiday banner + header pinned together */
+  .top-stack{
     position:sticky;
     top:env(safe-area-inset-top,0px);
     z-index:30;
+  }
+  /* header */
+  header{
     background:var(--dark);
     border-bottom:1px solid rgba(255,255,255,.08);
   }
@@ -606,24 +609,25 @@
 </head>
 <body>
 
-<div class="holiday-banner"><span class="deco">&#10052;</span>We're open on Christmas &amp; New Year's Day &mdash; come celebrate with us!<span class="deco">&#10052;</span></div>
+<div class="top-stack">
+  <div class="holiday-banner"><span class="deco">&#10052;</span>We're open on Christmas &amp; New Year's Day &mdash; come celebrate with us!<span class="deco">&#10052;</span></div>
 
-<header>
-  <div class="wrap nav-row">
-    <a class="brand" href="#top">
-      <img src="images/logo-icon.png" alt="Maya Asian Restaurant logo">
-      Maya Asian Restaurant
-    </a>
-    <nav class="links" aria-label="Section navigation">
-      <a href="#about">About</a>
-      <a href="#menu">Menu</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#visit">Visit</a>
-      <a href="#catering">Catering</a>
-    </nav>
-    <a class="nav-cta" href="https://maya-asian-restaurant-harrisburg.cloveronline.com/menu/all" target="_blank" rel="noopener">Order Online</a>
-  </div>
-</header>
+  <header>
+    <div class="wrap nav-row">
+      <a class="brand" href="#top">
+        <img src="images/logo-icon.png" alt="Maya Asian Restaurant logo">
+        Maya Asian Restaurant
+      </a>
+      <nav class="links" aria-label="Section navigation">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#visit">Visit</a>
+        <a href="#catering">Catering</a>
+      </nav>
+      <a class="nav-cta" href="https://maya-asian-restaurant-harrisburg.cloveronline.com/menu/all" target="_blank" rel="noopener">Order Online</a>
+    </div>
+  </header>
+</div>
 
 <main id="top">
   <section class="hero">
