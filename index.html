@@ -599,8 +599,8 @@
     position:relative;
     width:100%;
     max-width:460px;
-    background:linear-gradient(160deg, #1b0f10 0%, #2a1013 55%, #1b0f10 100%);
-    border:1px solid #6e2a2f;
+    background:linear-gradient(160deg, #4a0f1a 0%, #6b1726 55%, #4a0f1a 100%);
+    border:1px solid #8a2335;
     border-radius:20px;
     padding:38px 26px 28px;
     box-shadow:0 0 0 1px rgba(212,175,55,.25), 0 30px 70px -20px rgba(0,0,0,.65), 0 0 60px rgba(212,175,55,.12);
@@ -609,33 +609,6 @@
     text-align:center;
   }
   .promo-overlay.show .promo-modal{transform:translateY(0) scale(1)}
-  .promo-lights{
-    position:absolute;
-    top:-14px;
-    left:16px;
-    right:16px;
-    display:flex;
-    justify-content:space-between;
-    pointer-events:none;
-  }
-  .promo-lights span{
-    width:12px;height:16px;
-    border-radius:50%;
-    display:inline-block;
-    box-shadow:0 0 8px 3px currentColor;
-    animation:bulb-twinkle 1.6s ease-in-out infinite;
-  }
-  .promo-lights span:nth-child(1){color:#ff5252;animation-delay:0s}
-  .promo-lights span:nth-child(2){color:#ffd54a;animation-delay:.2s}
-  .promo-lights span:nth-child(3){color:#4ade80;animation-delay:.4s}
-  .promo-lights span:nth-child(4){color:#4aa8ff;animation-delay:.6s}
-  .promo-lights span:nth-child(5){color:#ff5252;animation-delay:.8s}
-  .promo-lights span:nth-child(6){color:#ffd54a;animation-delay:1s}
-  .promo-lights span:nth-child(7){color:#4ade80;animation-delay:1.2s}
-  @keyframes bulb-twinkle{
-    0%,100%{opacity:.45;transform:scale(.85)}
-    50%{opacity:1;transform:scale(1.08)}
-  }
   .promo-close{
     position:absolute;
     top:12px;right:14px;
@@ -703,9 +676,6 @@
   }
   .promo-item .order-link:hover{background:var(--accent-dark)}
   .promo-fine{margin-top:18px;font-size:.74rem;color:rgba(255,236,224,.55)}
-  @media (prefers-reduced-motion: reduce){
-    .promo-lights span{animation:none;opacity:.9}
-  }
   @media (max-width:480px){
     .promo-item{flex-wrap:wrap}
     .promo-item .order-link{margin-left:52px}
@@ -1150,9 +1120,6 @@
 
 <div class="promo-overlay" id="promoOverlay">
   <div class="promo-modal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
-    <div class="promo-lights" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
     <button class="promo-close" id="promoClose" type="button" aria-label="Close">&times;</button>
     <span class="promo-eyebrow">Holiday Special</span>
     <h2 class="promo-title" id="promoTitle">Buy One, Get One <span class="accent-text">Free</span></h2>
