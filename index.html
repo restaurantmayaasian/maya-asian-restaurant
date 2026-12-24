@@ -609,6 +609,33 @@
     text-align:center;
   }
   .promo-overlay.show .promo-modal{transform:translateY(0) scale(1)}
+  .firework-layer{
+    position:absolute;
+    inset:0;
+    overflow:visible;
+    pointer-events:none;
+    z-index:1;
+  }
+  .firework-particle{
+    position:absolute;
+    left:0;
+    top:0;
+    width:6px;
+    height:6px;
+    margin:-3px 0 0 -3px;
+    border-radius:50%;
+    background:var(--pc, #ffd54a);
+    box-shadow:0 0 6px 2px var(--pc, #ffd54a);
+    animation:firework-fly var(--fdur, 1s) cubic-bezier(.12,.68,.3,1) forwards;
+  }
+  @keyframes firework-fly{
+    0%{transform:translate(0,0) scale(1);opacity:1}
+    65%{opacity:1}
+    100%{transform:translate(var(--dx), var(--dy)) scale(.25);opacity:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .firework-layer{display:none}
+  }
   .promo-close{
     position:absolute;
     top:12px;right:14px;
@@ -1120,6 +1147,7 @@
 
 <div class="promo-overlay" id="promoOverlay">
   <div class="promo-modal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+    <div class="firework-layer" id="fireworkLayer" aria-hidden="true"></div>
     <button class="promo-close" id="promoClose" type="button" aria-label="Close">&times;</button>
     <span class="promo-eyebrow">Holiday Special</span>
     <h2 class="promo-title" id="promoTitle">Buy One, Get One <span class="accent-text">Free</span></h2>
@@ -1464,6 +1492,36 @@
   // BOGO promo popup: show once per session, shortly after page load
   var promoOverlay = document.getElementById("promoOverlay");
   var promoClose = document.getElementById("promoClose");
+  var fireworkLayer = document.getElementById("fireworkLayer");
+
+  function launchFirework(originXPct, originYPx, colors){
+    if (!fireworkLayer) return;
+    var count = 14;
+    for (var i = 0; i < count; i++) {
+      var angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+      var dist = 50 + Math.random() * 55;
+      var dx = Math.cos(angle) * dist;
+      var dy = Math.sin(angle) * dist;
+      var p = document.createElement("span");
+      p.className = "firework-particle";
+      p.style.left = originXPct;
+      p.style.top = originYPx;
+      p.style.setProperty("--dx", dx.toFixed(1) + "px");
+      p.style.setProperty("--dy", dy.toFixed(1) + "px");
+      p.style.setProperty("--pc", colors[Math.floor(Math.random() * colors.length)]);
+      p.style.setProperty("--fdur", (0.8 + Math.random() * 0.5).toFixed(2) + "s");
+      fireworkLayer.appendChild(p);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1500); })(p);
+    }
+  }
+
+  function launchFireworksShow(){
+    if (!fireworkLayer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    launchFirework("18%", "6px", ["#ffd54a", "#fff", "#ff8a5c"]);
+    setTimeout(function(){ launchFirework("82%", "0px", ["#ffd54a", "#4ade80", "#fff"]); }, 220);
+    setTimeout(function(){ launchFirework("50%", "-8px", ["#ff8a5c", "#ffd54a", "#fff"]); }, 440);
+  }
+
   if (promoOverlay && promoClose) {
     function closePromo(){ promoOverlay.classList.remove("show"); }
     promoClose.addEventListener("click", closePromo);
@@ -1479,6 +1537,7 @@
       setTimeout(function(){
         promoOverlay.classList.add("show");
         try { sessionStorage.setItem("mayaBogoPromoShown", "1"); } catch (e) {}
+        setTimeout(launchFireworksShow, 350);
       }, 1600);
     }
   }
