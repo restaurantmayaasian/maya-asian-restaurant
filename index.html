@@ -580,6 +580,137 @@
     100%{transform:translateY(110vh) translateX(-10px)}
   }
 
+  /* BOGO promo popup */
+  .promo-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(8,6,10,.72);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    z-index:10000;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .promo-overlay.show{opacity:1;pointer-events:auto}
+  .promo-modal{
+    position:relative;
+    width:100%;
+    max-width:460px;
+    background:linear-gradient(160deg, #1b0f10 0%, #2a1013 55%, #1b0f10 100%);
+    border:1px solid #6e2a2f;
+    border-radius:20px;
+    padding:38px 26px 28px;
+    box-shadow:0 0 0 1px rgba(212,175,55,.25), 0 30px 70px -20px rgba(0,0,0,.65), 0 0 60px rgba(212,175,55,.12);
+    transform:translateY(14px) scale(.97);
+    transition:transform .35s ease;
+    text-align:center;
+  }
+  .promo-overlay.show .promo-modal{transform:translateY(0) scale(1)}
+  .promo-lights{
+    position:absolute;
+    top:-14px;
+    left:16px;
+    right:16px;
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+  }
+  .promo-lights span{
+    width:12px;height:16px;
+    border-radius:50%;
+    display:inline-block;
+    box-shadow:0 0 8px 3px currentColor;
+    animation:bulb-twinkle 1.6s ease-in-out infinite;
+  }
+  .promo-lights span:nth-child(1){color:#ff5252;animation-delay:0s}
+  .promo-lights span:nth-child(2){color:#ffd54a;animation-delay:.2s}
+  .promo-lights span:nth-child(3){color:#4ade80;animation-delay:.4s}
+  .promo-lights span:nth-child(4){color:#4aa8ff;animation-delay:.6s}
+  .promo-lights span:nth-child(5){color:#ff5252;animation-delay:.8s}
+  .promo-lights span:nth-child(6){color:#ffd54a;animation-delay:1s}
+  .promo-lights span:nth-child(7){color:#4ade80;animation-delay:1.2s}
+  @keyframes bulb-twinkle{
+    0%,100%{opacity:.45;transform:scale(.85)}
+    50%{opacity:1;transform:scale(1.08)}
+  }
+  .promo-close{
+    position:absolute;
+    top:12px;right:14px;
+    width:30px;height:30px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    font-size:1.1rem;
+    line-height:1;
+    cursor:pointer;
+  }
+  .promo-close:hover{background:rgba(255,255,255,.18)}
+  .promo-eyebrow{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#d4af37;
+    margin-bottom:8px;
+  }
+  .promo-title{
+    font-family:"Fraunces",serif;
+    font-size:1.55rem;
+    font-weight:700;
+    color:#fff;
+    line-height:1.15;
+    margin-bottom:6px;
+  }
+  .promo-title .accent-text{color:#ff8a5c;font-style:italic}
+  .promo-sub{color:rgba(255,236,224,.78);font-size:.9rem;margin-bottom:22px}
+  .promo-items{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+  .promo-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;
+    padding:12px 14px;
+    text-align:left;
+  }
+  .promo-item .icon{
+    flex:0 0 auto;
+    width:40px;height:40px;
+    border-radius:10px;
+    background:rgba(212,175,55,.15);
+    display:flex;align-items:center;justify-content:center;
+    color:#d4af37;
+  }
+  .promo-item .info{flex:1;min-width:0}
+  .promo-item .name{color:#fff;font-weight:700;font-size:.96rem}
+  .promo-item .tag{display:inline-block;margin-top:3px;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:#1b0f10;background:#d4af37;padding:2px 8px;border-radius:999px}
+  .promo-item .order-link{
+    flex:0 0 auto;
+    font-size:.82rem;
+    font-weight:700;
+    color:#fff;
+    background:var(--accent);
+    padding:8px 14px;
+    border-radius:999px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .promo-item .order-link:hover{background:var(--accent-dark)}
+  .promo-fine{margin-top:18px;font-size:.74rem;color:rgba(255,236,224,.55)}
+  @media (prefers-reduced-motion: reduce){
+    .promo-lights span{animation:none;opacity:.9}
+  }
+  @media (max-width:480px){
+    .promo-item{flex-wrap:wrap}
+    .promo-item .order-link{margin-left:52px}
+  }
+
   @media (max-width:800px){
     .about-grid{grid-template-columns:1fr}
     .about-photos{order:-1}
@@ -1017,6 +1148,36 @@
 
 <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
 
+<div class="promo-overlay" id="promoOverlay">
+  <div class="promo-modal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+    <div class="promo-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <button class="promo-close" id="promoClose" type="button" aria-label="Close">&times;</button>
+    <span class="promo-eyebrow">Holiday Special</span>
+    <h2 class="promo-title" id="promoTitle">Buy One, Get One <span class="accent-text">Free</span></h2>
+    <p class="promo-sub">For a limited time on these guest favourites &mdash; order online to redeem.</p>
+    <div class="promo-items">
+      <div class="promo-item">
+        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 0 16 0" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18" stroke="currentColor" stroke-width="1.8"/><path d="M12 12V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="info"><span class="name">Chicken Tikka Masala</span><span class="tag">Buy 1 Get 1 Free</span></span>
+        <a class="order-link" href="https://maya-asian-restaurant-harrisburg.cloveronline.com/menu/chicken-tikka-masala-buy-1-get-1-free-XPW9RE9HYHBKC" target="_blank" rel="noopener">Order</a>
+      </div>
+      <div class="promo-item">
+        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 0 16 0" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18" stroke="currentColor" stroke-width="1.8"/><path d="M12 12V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="info"><span class="name">Butter Chicken</span><span class="tag">Buy 1 Get 1 Free</span></span>
+        <a class="order-link" href="https://maya-asian-restaurant-harrisburg.cloveronline.com/menu/butter-chicken-buy-1-get-1-free-2BB75Z9F4M5W0" target="_blank" rel="noopener">Order</a>
+      </div>
+      <div class="promo-item">
+        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="9" ry="6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <span class="info"><span class="name">Garlic Butter Naan</span><span class="tag">Buy 1 Get 1 Free</span></span>
+        <a class="order-link" href="https://maya-asian-restaurant-harrisburg.cloveronline.com/menu/garlic-butter-naan-buy-1-get-1-free-ZZXHV95AQCZS8" target="_blank" rel="noopener">Order</a>
+      </div>
+    </div>
+    <p class="promo-fine">Available for pickup &amp; delivery through our online menu.</p>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1330,6 +1491,28 @@
       flake.style.animationDuration = duration.toFixed(1) + "s";
       flake.style.animationDelay = "-" + (Math.random() * duration).toFixed(1) + "s";
       snowContainer.appendChild(flake);
+    }
+  }
+
+  // BOGO promo popup: show once per session, shortly after page load
+  var promoOverlay = document.getElementById("promoOverlay");
+  var promoClose = document.getElementById("promoClose");
+  if (promoOverlay && promoClose) {
+    function closePromo(){ promoOverlay.classList.remove("show"); }
+    promoClose.addEventListener("click", closePromo);
+    promoOverlay.addEventListener("click", function(e){
+      if (e.target === promoOverlay) closePromo();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") closePromo();
+    });
+    var alreadyShown = false;
+    try { alreadyShown = sessionStorage.getItem("mayaBogoPromoShown") === "1"; } catch (e) {}
+    if (!alreadyShown) {
+      setTimeout(function(){
+        promoOverlay.classList.add("show");
+        try { sessionStorage.setItem("mayaBogoPromoShown", "1"); } catch (e) {}
+      }, 1600);
     }
   }
 
