@@ -283,6 +283,25 @@
   .also-on-chip svg{flex:0 0 auto;border-radius:50%}
   .also-on-chip:hover{border-color:var(--accent);background:var(--bg-alt)}
 
+  /* holiday BOGO bar */
+  .bogo-bar{background:linear-gradient(135deg,#6b1726,#4a0f1a);border-bottom:1px solid #8a2335}
+  .bogo-bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;padding-block:13px}
+  .bogo-bar-text{color:#f6ddb0;font-size:.92rem}
+  .bogo-bar-text strong{color:#fff}
+  .bogo-bar-btn{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:999px;
+    padding:8px 18px;
+    font-weight:700;
+    font-size:.85rem;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:filter .15s,transform .15s;
+  }
+  .bogo-bar-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
   /* sections */
   section{padding-block:clamp(52px,7vw,88px)}
   section.alt{background:var(--bg-alt)}
@@ -740,6 +759,13 @@
       <a class="nav-cta" href="https://maya-asian-restaurant-harrisburg.cloveronline.com/menu/all" target="_blank" rel="noopener">Order Online</a>
     </div>
   </header>
+</div>
+
+<div class="bogo-bar">
+  <div class="wrap bogo-bar-row">
+    <span class="bogo-bar-text"><strong>Holiday Special:</strong> Buy One, Get One Free on select favorites</span>
+    <button type="button" class="bogo-bar-btn" id="bogoBarBtn">View Holiday BOGO &rarr;</button>
+  </div>
 </div>
 
 <main id="top">
@@ -1444,7 +1470,14 @@
     setTimeout(function(){ launchFirework("50%", "-8px", ["#ff8a5c", "#ffd54a", "#fff"]); }, 440);
   }
 
+  var bogoBarBtn = document.getElementById("bogoBarBtn");
+
   if (promoOverlay && promoClose) {
+    function openPromo(){
+      promoOverlay.classList.add("show");
+      try { sessionStorage.setItem("mayaBogoPromoShown", "1"); } catch (e) {}
+      setTimeout(launchFireworksShow, 350);
+    }
     function closePromo(){ promoOverlay.classList.remove("show"); }
     promoClose.addEventListener("click", closePromo);
     promoOverlay.addEventListener("click", function(e){
@@ -1453,14 +1486,11 @@
     document.addEventListener("keydown", function(e){
       if (e.key === "Escape") closePromo();
     });
+    if (bogoBarBtn) bogoBarBtn.addEventListener("click", openPromo);
     var alreadyShown = false;
     try { alreadyShown = sessionStorage.getItem("mayaBogoPromoShown") === "1"; } catch (e) {}
     if (!alreadyShown) {
-      setTimeout(function(){
-        promoOverlay.classList.add("show");
-        try { sessionStorage.setItem("mayaBogoPromoShown", "1"); } catch (e) {}
-        setTimeout(launchFireworksShow, 350);
-      }, 1600);
+      setTimeout(openPromo, 1600);
     }
   }
 
