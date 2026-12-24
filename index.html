@@ -263,6 +263,26 @@
   }
   .hero-facts svg{flex:0 0 auto;opacity:.85}
 
+  /* also available on */
+  .also-on-bar{background:#fff;border-bottom:1px solid var(--border);padding-block:22px}
+  .also-on-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+  .also-on-label{font-size:.78rem;font-weight:700;color:var(--fg-dim);text-transform:uppercase;letter-spacing:.08em}
+  .also-on-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px 8px 8px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    text-decoration:none;
+    color:var(--fg);
+    font-weight:700;
+    font-size:.9rem;
+    transition:border-color .15s,background .15s;
+  }
+  .also-on-chip svg{flex:0 0 auto;border-radius:50%}
+  .also-on-chip:hover{border-color:var(--accent);background:var(--bg-alt)}
+
   /* sections */
   section{padding-block:clamp(52px,7vw,88px)}
   section.alt{background:var(--bg-alt)}
@@ -619,6 +639,15 @@
       </div>
     </div>
   </section>
+
+  <div class="also-on-bar">
+    <div class="wrap also-on-row">
+      <span class="also-on-label">Also available on</span>
+      <a class="also-on-chip" href="https://www.doordash.com/store/maya-asian-restaurant-harrisburg-53024333/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="DoorDash"><circle cx="16" cy="16" r="16" fill="#FF3008"/><path d="M12 9l8 7-8 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>DoorDash</a>
+      <a class="also-on-chip" href="https://www.grubhub.com/restaurant/maya-asian-restaurant-1019-n-mountain-rd-harrisburg/16207560" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="Grubhub"><rect width="32" height="32" rx="7" fill="#F63440"/><text x="16" y="21" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="13" fill="#fff" text-anchor="middle">GH</text></svg>Grubhub</a>
+      <a class="also-on-chip" href="https://www.ubereats.com/store/maya-asian-restaurant-linglestown/XvIC0bu-XRi5vjT6_HRUXg" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 32 32" role="img" aria-label="Uber Eats"><rect width="32" height="32" rx="7" fill="#06C167"/><text x="16" y="21" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="12" fill="#000" text-anchor="middle">UE</text></svg>Uber Eats</a>
+    </div>
+  </div>
 
   <section id="menu" class="alt">
     <div class="wrap">
